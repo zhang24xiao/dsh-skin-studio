@@ -64,22 +64,27 @@ dsh plugin --profile web add dsh-skin-studio
 
 ## Update from GitHub
 
-Pull the latest commit and reinstall it into the profile:
+Pull the latest commit into the profile:
 
 ```sh
-dsh plugin --profile web add github:zhang24xiao/dsh-skin-studio
+dsh plugin --profile web update dsh-skin-studio
 ```
 
-If pnpm keeps the previous commit, remove and re-add the bundle:
+Refreshing the page is enough when the running server's client-bundle cache
+notices the changed file; restart `dsh web` if the old bundle is still served.
+The `add` command alone does **not** move an existing git dependency — it
+reuses the lockfile resolution — so use `update` for revisions.
+
+If `update` ever reports nothing to do, remove and re-add the bundle:
 
 ```sh
 dsh plugin --profile web remove dsh-skin-studio
 dsh plugin --profile web add github:zhang24xiao/dsh-skin-studio
 ```
 
-Then refresh the web GUI. To publish a new revision, bump `version`, run
-`npm run check` (which rebuilds both halves), and commit `src/`, `lib/`,
-`client/`, `package.json` and `package-lock.json` together.
+To publish a new revision, bump `version`, run `npm run check` (which rebuilds
+both halves), and commit `src/`, `lib/`, `client/`, `package.json` and
+`package-lock.json` together.
 
 ## Use
 

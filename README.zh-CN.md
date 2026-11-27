@@ -51,20 +51,22 @@ dsh plugin --profile web add dsh-skin-studio
 
 ## 从 GitHub 更新
 
-拉取最新 commit 并重装到 profile：
+把最新 commit 拉进 profile：
 
 ```sh
-dsh plugin --profile web add github:zhang24xiao/dsh-skin-studio
+dsh plugin --profile web update dsh-skin-studio
 ```
 
-如果 pnpm 仍停在旧 commit，先移除再重新添加：
+运行中的服务端如果发现 client bundle 文件变化，刷新页面即可；如果仍在提供旧 bundle，重启 `dsh web`。注意：只执行 `add` **不会**移动已有的 git 依赖，它会复用 lockfile 里的 commit；更新请用 `update`。
+
+如果 `update` 提示没有可更新内容，先移除再重新添加：
 
 ```sh
 dsh plugin --profile web remove dsh-skin-studio
 dsh plugin --profile web add github:zhang24xiao/dsh-skin-studio
 ```
 
-然后刷新 Web GUI。发布新版本时，先改 `version`，运行 `npm run check`（会重新构建两侧产物），再把 `src/`、`lib/`、`client/`、`package.json` 和 `package-lock.json` 一起提交。
+发布新版本时，先改 `version`，运行 `npm run check`（会重新构建两侧产物），再把 `src/`、`lib/`、`client/`、`package.json` 和 `package-lock.json` 一起提交。
 
 ## 使用
 
