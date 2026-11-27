@@ -1,0 +1,93 @@
+{
+  "name": "dsh-skin-studio",
+  "version": "0.1.0",
+  "description": "Visual style studio for the DeepSeek Harness web GUI: a sidebar entry with five full-interface skins — pixel, neon, ink, glass and moss — plus a return to the native appearance. · DSH Web 视觉风格工坊：侧边栏入口，五套覆盖整个界面的皮肤（像素、霓虹、纸墨、玻璃、苔原），并可随时恢复原生外观。",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.3-alpha.2"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "theme",
+    "skin",
+    "pixel",
+    "皮肤",
+    "主题",
+    "像素风"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhang24xiao/dsh-skin-studio.git"
+  },
+  "homepage": "https://github.com/zhang24xiao/dsh-skin-studio",
+  "bugs": {
+    "url": "https://github.com/zhang24xiao/dsh-skin-studio/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "build:test": "node scripts/build-tests.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && npm run build:test && node --test \"test/**/*.test.mjs\"",
+    "check": "npm run typecheck && npm run test"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.1",
+    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-modules": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-theme": "0.2.3-alpha.2",
+    "@deepseek-ai/schemastery": "~3.20.0-alpha.1",
+    "@types/node": "^22.20.0",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^30.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.9.3"
+  }
+}

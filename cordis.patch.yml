@@ -1,0 +1,12 @@
+# dsh-skin-studio bundle patch: inserts this plugin into a profile's layer stack.
+#
+# One row mounts BOTH halves:
+#   - the HOST half (the `dsh-skin-studio` configuration namespace that stores
+#     the selected skin);
+#   - the BROWSER half (the sidebar-foot style entry and its picker), served
+#     from `client/client.js`.
+#
+# Install with:  dsh plugin --profile web add /abs/path/to/dsh-skin-studio
+- insert:
+    - id: dsh-skin-studio
+      name: 'dsh-skin-studio'
